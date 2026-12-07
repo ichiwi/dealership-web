@@ -315,7 +315,6 @@
       const slides = Array.from(track.querySelectorAll(".slide"));
       let current = 0;
       let trackPosition = 1;
-      let snapTimer;
 
       function makeClone(slide) {
         const clone = slide.cloneNode(true);
@@ -349,7 +348,6 @@
       }
 
       function snapToCurrentSlide() {
-        window.clearTimeout(snapTimer);
         track.classList.add("is-snapping");
         trackPosition = current + 1;
         track.style.transform = `translateX(-${trackPosition * 100}%)`;
@@ -367,7 +365,6 @@
           return;
         }
 
-        window.clearTimeout(snapTimer);
         current = next;
         trackPosition = current + 1;
         if (direction > 0 && current === 0) {
@@ -387,13 +384,6 @@
           (trackPosition === 0 || trackPosition === slides.length + 1)
         ) {
           snapToCurrentSlide();
-        } else if (trackPosition === 0 || trackPosition === slides.length + 1) {
-          const targetPosition = trackPosition;
-          snapTimer = window.setTimeout(() => {
-            if (trackPosition === targetPosition) {
-              snapToCurrentSlide();
-            }
-          }, 700);
         }
       }
 
