@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+    <title>Crown Motors | Enquiry</title>
+    <link rel="icon" type="image/svg+xml" href="./img/base/crown-motors.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Montserrat:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="site-frame">
+        <header class="site-header">
+            <a class="brand" href="index.html" aria-label="Crown Motors home">
+                <span class="brand-mark" aria-hidden="true">CM</span>
+                <span>Crown Motors</span>
+            </a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="marketplace.html">Marketplace</a>
+                <a class="nav-link active" aria-current="page" href="enquiry.html">Enquiry</a>
+                <a class="nav-link" href="policies.html">Policies</a>
+                <a class="nav-link" href="information.html">Information</a>
+            </nav>
+        </header>
+
+        <main class="enquiry page-content">
+            <div class="page-heading">
+                <p class="eyebrow">GET IN TOUCH</p>
+                <h1>Make an enquiry</h1>
+                <p class="enquiry-intro">Tell us how we can help and how to reach you.</p>
+            </div>
+
+            <form id="enquiry-form" class="enquiry-form">
+                <div class="field">
+                    <label for="name" class="field-label">Full name</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
+                </div>
+
+                <div class="field">
+                    <label for="email" class="field-label">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </div>
+
+                <div class="field field-wide">
+                    <label for="message" class="field-label">Your enquiry</label>
+                    <textarea id="message" name="message" rows="4" required></textarea>
+                </div>
+
+                <button type="submit" class="button button-light enquiry-submit">Send enquiry</button>
+            </form>
+
+            <div id="thank-you" class="thank-you" hidden>
+                <h2>Thank you</h2>
+                <p>Thanks for getting in touch.</p>
+                <a href="index.html" class="button button-light">Back to home</a>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <span>&copy; 2026 Crown Motors. All rights reserved.</span>
+        </footer>
+    </div>
+
+    <script>
+        const form = document.getElementById('enquiry-form');
+        const thanks = document.getElementById('thank-you');
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            form.hidden = true;
+            document.querySelector('.enquiry-intro').hidden = true;
+            thanks.hidden = false;
+        });
+    </script>
+</body>
+</html>
