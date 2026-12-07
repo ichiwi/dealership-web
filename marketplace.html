@@ -35,6 +35,7 @@
       <main class="marketplace">
         <p class="eyebrow marketplace-eyebrow">THE COLLECTION</p>
         <div class="marketplace-stage" aria-live="polite">
+          <div class="marketplace-track">
           <section class="slide active" id="s680" aria-label="Maybach S 680">
             <h1 class="model-name">S 680</h1>
             <img
@@ -284,6 +285,7 @@
               >
             </div>
           </section>
+          </div>
         </div>
         <button
           class="arrow arrow-prev"
@@ -309,19 +311,101 @@
     </div>
 
     <script>
-      const slides = document.querySelectorAll(".slide");
+      const track = document.querySelector(".marketplace-track");
+      const slides = Array.from(track.querySelectorAll(".slide"));
       let current = 0;
+      let trackPosition = 1;
+      let snapTimer;
+
+      function makeClone(slide) {
+        const clone = slide.cloneNode(true);
+        clone.removeAttribute("id");
+        clone.querySelectorAll("[id]").forEach((element) => {
+          element.removeAttribute("id");
+        });
+        clone.classList.remove("active");
+        clone.setAttribute("aria-hidden", "true");
+        clone.inert = true;
+        return clone;
+      }
+
+      track.insertBefore(makeClone(slides[slides.length - 1]), slides[0]);
+      track.append(makeClone(slides[0]));
+
+      const selectedSlide = slides.find(
+        (slide) => slide.id === location.hash.slice(1),
+      );
+      if (selectedSlide) {
+        current = slides.indexOf(selectedSlide);
+      }
+
+      function syncSlides() {
+        slides.forEach((slide, index) => {
+          const isActive = index === current;
+          slide.classList.toggle("active", isActive);
+          slide.setAttribute("aria-hidden", String(!isActive));
+          slide.inert = !isActive;
+        });
+      }
+
+      function snapToCurrentSlide() {
+        window.clearTimeout(snapTimer);
+        track.classList.add("is-snapping");
+        trackPosition = current + 1;
+        track.style.transform = `translateX(-${trackPosition * 100}%)`;
+        track.offsetWidth;
+        track.classList.remove("is-snapping");
+      }
+
+      syncSlides();
+      snapToCurrentSlide();
 
       function show(index, updateHash = true) {
-        slides[current].classList.remove("active");
-        slides[current].setAttribute("aria-hidden", "true");
-        current = (index + slides.length) % slides.length;
-        slides[current].classList.add("active");
-        slides[current].setAttribute("aria-hidden", "false");
+        const direction = index > current ? 1 : -1;
+        const next = (index + slides.length) % slides.length;
+        if (next === current) {
+          return;
+        }
+
+        window.clearTimeout(snapTimer);
+        current = next;
+        trackPosition = current + 1;
+        if (direction > 0 && current === 0) {
+          trackPosition = slides.length + 1;
+        } else if (direction < 0 && current === slides.length - 1) {
+          trackPosition = 0;
+        }
+
+        syncSlides();
+        track.style.transform = `translateX(-${trackPosition * 100}%)`;
         if (updateHash) {
           history.replaceState(null, "", `#${slides[current].id}`);
         }
+
+        if (
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          (trackPosition === 0 || trackPosition === slides.length + 1)
+        ) {
+          snapToCurrentSlide();
+        } else if (trackPosition === 0 || trackPosition === slides.length + 1) {
+          const targetPosition = trackPosition;
+          snapTimer = window.setTimeout(() => {
+            if (trackPosition === targetPosition) {
+              snapToCurrentSlide();
+            }
+          }, 700);
+        }
       }
+
+      track.addEventListener("transitionend", (event) => {
+        if (
+          event.target === track &&
+          event.propertyName === "transform" &&
+          (trackPosition === 0 || trackPosition === slides.length + 1)
+        ) {
+          snapToCurrentSlide();
+        }
+      });
 
       document
         .getElementById("prev")
@@ -329,11 +413,6 @@
       document
         .getElementById("next")
         .addEventListener("click", () => show(current + 1));
-
-      const selectedSlide = document.getElementById(location.hash.slice(1));
-      if (selectedSlide) {
-        show(Array.from(slides).indexOf(selectedSlide), false);
-      }
     </script>
   </body>
 </html>
