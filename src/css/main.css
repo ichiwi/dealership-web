@@ -591,6 +591,23 @@ h1 {
   line-height: 0.98;
 }
 
+.vehicle-detail-price {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 12px 0;
+  color: #f2e8dd;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.vehicle-detail-price span {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 400;
+}
+
 .vehicle-detail-description {
   margin: 16px 0;
   color: var(--muted);
@@ -609,6 +626,7 @@ h1 {
 
 .vehicle-detail-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 24px;
 }
@@ -725,6 +743,143 @@ h1 {
   align-items: center;
   justify-content: center;
   padding: 24px clamp(24px, 5vw, 80px);
+}
+
+.finance-site {
+  min-height: 100vh;
+  overflow: visible;
+}
+
+.finance-page {
+  justify-content: flex-start;
+  gap: 16px;
+  padding-top: 38px;
+  padding-bottom: 32px;
+}
+
+.finance-page .page-heading {
+  margin-bottom: 0;
+}
+
+.finance-page .page-heading h1 {
+  font-size: clamp(2.6rem, 4vw, 4rem);
+}
+
+.finance-layout {
+  display: grid;
+  width: min(100%, 1080px);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 18px;
+}
+
+.finance-card {
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.finance-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+.finance-form select {
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 36px 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #1b1917;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.finance-form select:focus {
+  outline: 1px solid #fff;
+  outline-offset: 2px;
+}
+
+.finance-plan-note,
+.finance-disclaimer,
+.finance-sources {
+  margin: 0;
+  color: var(--muted);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.finance-results {
+  min-height: 330px;
+}
+
+.finance-results .eyebrow {
+  text-align: left;
+}
+
+.finance-results h2 {
+  margin: 0 0 12px;
+  color: #f2e8dd;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.finance-empty p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+.finance-monthly {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+.finance-monthly strong {
+  color: #fff;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.25rem, 4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.finance-breakdown {
+  display: grid;
+  gap: 0;
+  margin: 0 0 22px;
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+.finance-breakdown div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.finance-breakdown dt {
+  color: var(--muted);
+}
+
+.finance-breakdown dd {
+  margin: 0;
+  color: #fff;
+  font-weight: 600;
+  text-align: right;
+}
+
+.finance-sources a {
+  color: #f2e8dd;
+  text-underline-offset: 3px;
 }
 
 .page-heading {

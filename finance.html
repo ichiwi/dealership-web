@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <title>Crown Motors | Installment Calculator</title>
+    <link rel="icon" type="image/svg+xml" href="./src/img/base/crown-motors.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Montserrat:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/css/main.css" />
+  </head>
+  <body>
+    <div class="site-frame finance-site">
+      <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Crown Motors home">
+          <span class="brand-mark" aria-hidden="true">CM</span>
+          <span>Crown Motors</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="marketplace.html">Marketplace</a>
+          <a class="nav-link active" aria-current="page" href="finance.html">Finance</a>
+          <a class="nav-link" href="enquiry.html">Enquiry</a>
+          <a class="nav-link" href="policies.html">Policies</a>
+          <a class="nav-link" href="information.html">Information</a>
+        </nav>
+      </header>
+
+      <main class="finance-page page-content">
+        <div class="page-heading">
+          <p class="eyebrow">PLAN YOUR PURCHASE</p>
+          <h1>Installment calculator</h1>
+          <p class="enquiry-intro">
+            Choose a vehicle and a sample Egypt-market financing plan to estimate
+            your monthly payment.
+          </p>
+        </div>
+
+        <div class="finance-layout">
+          <form class="finance-card finance-form" id="finance-form">
+            <div class="field">
+              <label class="field-label" for="vehicle">Choose your vehicle</label>
+              <select id="vehicle" name="vehicle" required>
+                <option value="">Select a vehicle</option>
+                <option value="s680">Mercedes-Maybach S 680 4MATIC</option>
+                <option value="s580">Mercedes-Maybach S 580 4MATIC</option>
+                <option value="m4">BMW M4 Competition</option>
+                <option value="m5">BMW M5 Sedan</option>
+                <option value="330i">BMW 330i Sedan</option>
+                <option value="c300">Mercedes-Benz C 300 Sedan</option>
+                <option value="430i">BMW 430i Coupe</option>
+                <option value="gt55">Mercedes-AMG GT 55 Coupe</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="plan">Choose a sample plan</label>
+              <select id="plan" name="plan">
+                <option value="balanced">Balanced · 30% down · 5 years · 22% p.a.</option>
+                <option value="lower-deposit">Lower deposit · 20% down · 5 years · 24% p.a.</option>
+                <option value="shorter-term">Shorter term · 40% down · 3 years · 20% p.a.</option>
+              </select>
+            </div>
+            <p class="finance-plan-note">
+              Rates are illustrative reducing-balance annual rates. Actual offers
+              depend on lender, eligibility, and vehicle.
+            </p>
+          </form>
+
+          <section class="finance-card finance-results" aria-live="polite">
+            <div class="finance-empty" id="finance-empty">
+              <p class="eyebrow">YOUR ESTIMATE</p>
+              <h2>Select a vehicle to begin</h2>
+              <p>Your selected plan and vehicle price will appear here.</p>
+            </div>
+            <div id="finance-output" hidden>
+              <p class="eyebrow">YOUR ESTIMATE</p>
+              <h2 id="result-vehicle"></h2>
+              <p class="finance-monthly">
+                <span>Estimated monthly installment</span>
+                <strong id="monthly-payment"></strong>
+              </p>
+              <dl class="finance-breakdown">
+                <div><dt>Indicative vehicle price</dt><dd id="vehicle-price"></dd></div>
+                <div><dt>Down payment</dt><dd id="down-payment"></dd></div>
+                <div><dt>Amount financed</dt><dd id="amount-financed"></dd></div>
+                <div><dt>Term</dt><dd id="loan-term"></dd></div>
+                <div><dt>Estimated total paid</dt><dd id="total-paid"></dd></div>
+                <div><dt>Estimated finance cost</dt><dd id="finance-cost"></dd></div>
+              </dl>
+              <a class="button button-light" href="enquiry.html">Ask about financing</a>
+            </div>
+          </section>
+        </div>
+
+        <p class="finance-disclaimer">
+          Estimates use a standard fixed-payment reducing-balance calculation.
+          They exclude bank fees, insurance, taxes, and other charges and are not
+          a finance offer or approval. Lender financing caps may apply.
+          Vehicle prices are indicative Egypt-market estimates; confirm the
+          current price, trim, and availability with Crown Motors. Prices for
+          some less commonly listed trims are estimates based on comparable
+          Egypt-market listings.
+        </p>
+        <p class="finance-sources">
+          Market references:
+          <a href="https://sayaratelyoum.com/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-bmw-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1" target="_blank" rel="noreferrer">BMW Egypt price list</a>,
+          <a href="https://eg.instadriv.com/ar/new-cars/mercedes/maybach" target="_blank" rel="noreferrer">Maybach Egypt listings</a>,
+          <a href="https://egypt.arabiawheel.com/new-car/bmw/4-series-coupe/2026" target="_blank" rel="noreferrer">BMW 4 Series prices</a>,
+          <a href="https://egypt.arabiawheel.com/ar/new-car/mercedes-benz/c-class/2026" target="_blank" rel="noreferrer">Mercedes C-Class prices</a>,
+          <a href="https://egypt.yallamotor.com/ar/new-cars/mercedes-benz/amg-gt/2025" target="_blank" rel="noreferrer">AMG GT listings</a>,
+          <a href="https://www.egypttelegraph.com/article/247072/%D9%82%D8%B1%D8%B6-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-2026-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%AF%D8%A9" target="_blank" rel="noreferrer">Egypt auto-loan rates</a>.
+        </p>
+      </main>
+
+      <footer class="site-footer">
+        <span>&copy; 2026 Crown Motors. All rights reserved.</span>
+      </footer>
+    </div>
+
+    <script>
+      const vehicles = {
+        s680: { name: "Mercedes-Maybach S 680 4MATIC", price: 22800000 },
+        s580: { name: "Mercedes-Maybach S 580 4MATIC", price: 17500000 },
+        m4: { name: "BMW M4 Competition", price: 11550000 },
+        m5: { name: "BMW M5 Sedan", price: 13850000 },
+        "330i": { name: "BMW 330i Sedan", price: 4100000 },
+        c300: { name: "Mercedes-Benz C 300 Sedan", price: 4390000 },
+        "430i": { name: "BMW 430i Coupe", price: 5040000 },
+        gt55: { name: "Mercedes-AMG GT 55 Coupe", price: 12800000 },
+      };
+      const plans = {
+        balanced: { deposit: 0.3, years: 5, annualRate: 0.22 },
+        "lower-deposit": { deposit: 0.2, years: 5, annualRate: 0.24 },
+        "shorter-term": { deposit: 0.4, years: 3, annualRate: 0.2 },
+      };
+      const form = document.getElementById("finance-form");
+      const vehicleSelect = document.getElementById("vehicle");
+      const planSelect = document.getElementById("plan");
+      const output = document.getElementById("finance-output");
+      const emptyState = document.getElementById("finance-empty");
+      const currency = new Intl.NumberFormat("en-EG", {
+        style: "currency",
+        currency: "EGP",
+        maximumFractionDigits: 0,
+      });
+
+      function updateEstimate() {
+        const vehicle = vehicles[vehicleSelect.value];
+        const plan = plans[planSelect.value];
+        if (!vehicle || !plan) {
+          output.hidden = true;
+          emptyState.hidden = false;
+          return;
+        }
+
+        const downPayment = vehicle.price * plan.deposit;
+        const principal = vehicle.price - downPayment;
+        const months = plan.years * 12;
+        const monthlyRate = plan.annualRate / 12;
+        const monthlyPayment =
+          (principal * monthlyRate) /
+          (1 - Math.pow(1 + monthlyRate, -months));
+        const totalInstallments = monthlyPayment * months;
+
+        document.getElementById("result-vehicle").textContent = vehicle.name;
+        document.getElementById("monthly-payment").textContent =
+          currency.format(monthlyPayment);
+        document.getElementById("vehicle-price").textContent =
+          currency.format(vehicle.price);
+        document.getElementById("down-payment").textContent =
+          currency.format(downPayment);
+        document.getElementById("amount-financed").textContent =
+          currency.format(principal);
+        document.getElementById("loan-term").textContent =
+          `${plan.years} years (${months} months)`;
+        document.getElementById("total-paid").textContent =
+          currency.format(downPayment + totalInstallments);
+        document.getElementById("finance-cost").textContent =
+          currency.format(totalInstallments - principal);
+        emptyState.hidden = true;
+        output.hidden = false;
+      }
+
+      const requestedVehicle = new URLSearchParams(location.search).get("vehicle");
+      if (requestedVehicle && vehicles[requestedVehicle]) {
+        vehicleSelect.value = requestedVehicle;
+      }
+
+      form.addEventListener("change", updateEstimate);
+      updateEstimate();
+    </script>
+  </body>
+</html>
