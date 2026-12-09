@@ -792,10 +792,15 @@ h1 {
 .finance-form select {
   width: 100%;
   min-height: 46px;
-  padding: 9px 36px 9px 11px;
+  padding: 9px 44px 9px 11px;
   border: 1px solid var(--line);
   border-radius: 0;
-  background: #1b1917;
+  appearance: none;
+  background-color: #1b1917;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='m2 2 6 6 6-6' fill='none' stroke='%23f5f2ee' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+  background-size: 12px 8px;
   color: #fff;
   font: inherit;
   font-size: 1rem;
