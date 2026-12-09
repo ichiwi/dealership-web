@@ -802,16 +802,6 @@ h1 {
   outline-offset: 2px;
 }
 
-.finance-plan-note,
-.finance-disclaimer,
-.finance-sources {
-  margin: 0;
-  color: var(--muted);
-  font-family: 'Source Sans 3', sans-serif;
-  font-size: 0.88rem;
-  line-height: 1.5;
-}
-
 .finance-results {
   min-height: 330px;
 }
@@ -875,11 +865,6 @@ h1 {
   color: #fff;
   font-weight: 600;
   text-align: right;
-}
-
-.finance-sources a {
-  color: #f2e8dd;
-  text-underline-offset: 3px;
 }
 
 .page-heading {
