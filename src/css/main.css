@@ -586,6 +586,10 @@ h1 {
   text-transform: uppercase;
 }
 
+.vehicle-detail-copy > .eyebrow {
+  text-align: left;
+}
+
 .vehicle-detail-copy h1 {
   font-size: 3.4rem;
   line-height: 0.98;
