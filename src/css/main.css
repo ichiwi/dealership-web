@@ -586,7 +586,9 @@ h1 {
   text-transform: uppercase;
 }
 
-.vehicle-detail-copy > .eyebrow {
+.vehicle-detail-copy > .eyebrow,
+.contact-block .eyebrow,
+.finance-results .eyebrow {
   text-align: left;
 }
 
@@ -650,7 +652,8 @@ h1 {
   gap: 20px;
 }
 
-.information-page .page-heading {
+.information-page .page-heading,
+.finance-page .page-heading {
   margin-bottom: 0;
 }
 
@@ -667,6 +670,10 @@ h1 {
   flex-direction: column;
   justify-content: center;
   padding: 14px 22px;
+}
+
+.count-card,
+.finance-card {
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.04);
 }
@@ -697,7 +704,6 @@ h1 {
 
 .contact-block .eyebrow {
   margin-bottom: 8px;
-  text-align: left;
 }
 
 .contact-block h2 {
@@ -761,14 +767,6 @@ h1 {
   padding-bottom: 32px;
 }
 
-.finance-page .page-heading {
-  margin-bottom: 0;
-}
-
-.finance-page .page-heading h1 {
-  font-size: clamp(2.6rem, 4vw, 4rem);
-}
-
 .finance-layout {
   display: grid;
   width: min(100%, 1080px);
@@ -778,8 +776,6 @@ h1 {
 
 .finance-card {
   padding: clamp(20px, 3vw, 32px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.04);
 }
 
 .finance-form {
@@ -813,10 +809,6 @@ h1 {
 
 .finance-results {
   min-height: 330px;
-}
-
-.finance-results .eyebrow {
-  text-align: left;
 }
 
 .finance-results h2 {
