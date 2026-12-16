@@ -21,14 +21,17 @@
           <span class="brand-mark" aria-hidden="true">CM</span>
           <span>Crown Motors</span>
         </a>
-        <nav class="site-nav" aria-label="Main navigation">
+        <div class="site-menu">
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
+          <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
           <a class="nav-link" href="index.html">Home</a>
           <a class="nav-link" href="marketplace.html">Marketplace</a>
           <a class="nav-link active" aria-current="page" href="finance.html">Finance</a>
           <a class="nav-link" href="enquiry.html">Enquiry</a>
           <a class="nav-link" href="policies.html">Policies</a>
           <a class="nav-link" href="information.html">Information</a>
-        </nav>
+          </nav>
+        </div>
       </header>
 
       <main class="finance-page page-content">
@@ -101,6 +104,7 @@
       </footer>
     </div>
 
+    <script src="src/js/navigation.js" defer></script>
     <script>
       const vehicles = {
         s680: { name: "Mercedes-Maybach S 680 4MATIC", price: 22800000 },
