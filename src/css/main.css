@@ -1079,14 +1079,13 @@ h1 {
   }
 
   .site-menu.is-open .menu-toggle-icon::before {
-    top: 50%;
-    transform: translateY(-50%) rotate(45deg);
+    top: 6.5px;
+    transform: rotate(45deg);
   }
 
   .site-menu.is-open .menu-toggle-icon::after {
-    bottom: auto;
-    top: 50%;
-    transform: translateY(-50%) rotate(-45deg);
+    bottom: 6.5px;
+    transform: rotate(-45deg);
   }
 
   .site-menu .site-nav {
@@ -1095,8 +1094,12 @@ h1 {
     right: 0;
     left: 0;
     display: none;
+    max-height: calc(100vh - 68px);
+    max-height: calc(100svh - 68px);
     align-items: stretch;
     gap: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 8px 20px 16px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     background: #171615;
