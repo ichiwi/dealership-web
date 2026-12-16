@@ -8,6 +8,10 @@ if (menu && toggle && nav) {
   function setMenuOpen(isOpen) {
     menu.classList.toggle("is-open", isOpen);
     toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu",
+    );
   }
 
   toggle.addEventListener("click", () => {
